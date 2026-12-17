@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="description" content="Princess Palae Chinese practice and exam platform for Levels 1–6.">
+  <title>Princess Palae 🤍 · Chinese Learning</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Princess Palae home">Princess Palae <span>🤍</span></a>
+    </header>
+
+    <main>
+      <section id="homeView" class="view active">
+        <div class="hero">
+          <p class="eyebrow">YOUR CHINESE LEARNING SPACE</p>
+          <h1>Learn a little.<br><span>Grow every day.</span></h1>
+          <p class="hero-copy">Choose your level, practise your vocabulary, and get ready for your exam.</p>
+        </div>
+
+        <section class="panel level-panel">
+          <div class="section-top"><div><p class="eyebrow">YOUR COURSE</p><h2>Choose a level</h2></div><span class="china-flag">🇨🇳</span></div>
+          <div id="levelGrid" class="level-grid"></div>
+        </section>
+
+        <section class="panel course-panel">
+          <div class="section-top"><div><p class="eyebrow" id="selectedLevelEyebrow">LEVEL 1</p><h2 id="selectedLevelTitle">Chinese Level 1</h2><p class="muted" id="selectedLevelDescription">Start with the basics.</p></div><span class="word-count" id="levelWordCount">18 words</span></div>
+          <div class="lesson-control">
+            <label for="lessonSelect">Choose a lesson</label>
+            <select id="lessonSelect" aria-describedby="lessonStatus"></select>
+            <p id="lessonStatus" class="muted" hidden></p>
+          </div>
+          <div class="progress-track"><div id="levelProgress" class="progress-fill"></div></div>
+          <div class="section-grid">
+            <article class="section-card"><div class="section-icon">🗣️</div><h3>Say it in Chinese</h3><p>Read the Burmese meaning and recall the Chinese word.</p><button class="btn btn-primary" data-section="say">Practise</button></article>
+            <article class="section-card"><div class="section-icon">🎧</div><h3>Listen &amp; Remember</h3><p>Listen to the pronunciation and remember the word.</p><button class="btn btn-primary" data-section="listen">Practise</button></article>
+            <article class="section-card"><div class="section-icon">💡</div><h3>What does this mean?</h3><p>Look at the Chinese word and choose its meaning.</p><button class="btn btn-primary" data-section="meaning">Practise</button></article>
+          </div>
+          <div class="mode-actions"><button id="startAllPractice" class="btn btn-outline">Practice all sections</button><button id="startExam" class="btn btn-dark">Start exam</button></div>
+          <p id="dataNotice" class="data-notice" hidden></p>
+        </section>
+
+        <section class="stats-grid">
+          <div class="stat-card"><strong id="statWords">18</strong><span id="statWordsLabel">Words in level</span></div>
+          <div class="stat-card"><strong id="statMastered">0</strong><span>Mastered</span></div>
+          <div class="stat-card"><strong id="statExams">0</strong><span>Exams completed</span></div>
+        </section>
+      </section>
+
+      <section id="practiceView" class="view">
+        <div class="work-header"><button class="back-btn" data-go-home>← Back</button><div><p class="eyebrow" id="workLevel">LEVEL 1</p><h2 id="workTitle">Say it in Chinese</h2></div></div>
+        <div class="work-meta"><span id="workCounter">Question 1 of 18</span><span id="workMode">PRACTICE MODE</span></div>
+        <div class="progress-track"><div id="workProgress" class="progress-fill"></div></div>
+        <div class="question-panel">
+          <p class="eyebrow" id="questionPrompt">WHAT IS THIS IN CHINESE?</p>
+          <div id="questionText" class="question-text">မိတ်ဆက်သည်</div>
+          <button id="audioButton" class="audio-button" hidden>🔊 Play pronunciation</button>
+          <div id="choiceArea" class="choice-area"></div>
+          <div id="answerPanel" class="answer-panel" hidden>
+            <div id="answerChinese" class="answer-chinese"></div>
+            <div id="answerPinyin" class="answer-pinyin"></div>
+            <div id="answerMeaning" class="answer-meaning"></div>
+          </div>
+          <div id="examplePanel" class="example-panel" hidden aria-live="polite">
+            <p class="eyebrow">EXAMPLE SENTENCE</p>
+            <div id="exampleChinese" class="example-chinese" lang="zh-CN"></div>
+            <div id="examplePinyin" class="example-pinyin"></div>
+            <div id="exampleMeaning" class="example-meaning" lang="my"></div>
+            <button id="exampleAudio" class="audio-button example-audio" type="button">🔊 Play sentence</button>
+          </div>
+          <div id="practiceActions" class="action-row">
+            <button id="revealAnswer" class="btn btn-primary">Show answer</button>
+          </div>
+          <div id="ratingActions" class="action-row" hidden>
+            <button id="markWrong" class="btn btn-wrong">Didn't remember</button>
+            <button id="markCorrect" class="btn btn-success">Remembered</button>
+          </div>
+          <div id="feedback" class="feedback" aria-live="polite"></div>
+          <div class="action-row"><button id="nextQuestion" class="btn btn-outline" hidden>Next question →</button></div>
+        </div>
+      </section>
+
+      <section id="resultView" class="view">
+        <div class="result-panel">
+          <div class="result-emoji">🎉</div><p class="eyebrow">SESSION FINISHED</p><h1 id="resultTitle">Well done!</h1>
+          <div class="score-circle"><strong id="resultScore">0</strong><span>/ <b id="resultTotal">0</b></span></div>
+          <p id="resultMessage" class="result-message"></p>
+          <div id="mistakeBlock" class="mistake-block" hidden><h3>Words to review</h3><div id="mistakeList"></div><button id="reviewMistakes" class="btn btn-primary">Review mistakes</button></div>
+          <div class="result-actions"><button class="btn btn-primary" data-go-home>Back to home</button><button id="tryAgain" class="btn btn-outline">Try again</button></div>
+        </div>
+      </section>
+    </main>
+    <footer>Made with 🤍 by Arkar</footer>
+  </div>
+  <script src="data.js"></script>
+  <script src="lessons.js"></script>
+  <script src="examples.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
